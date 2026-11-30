@@ -9,8 +9,15 @@ export const metadata: Metadata = {
 
 const posts = [
   {
+    href: "/writing/llm-engine-closing-the-gap",
+    title: "How my from-scratch LLM engine caught up with llama.cpp on the CPU",
+    summary:
+      "Running on the quantized weights directly took my C++ engine from 12.6 to 74.6 tokens per second on an Apple M4, level with llama.cpp's CPU backend. What changed, what the numbers say, and what's still missing.",
+    date: "November 2026",
+  },
+  {
     href: "/writing/llm-engine-benchmark",
-    title: "Why llama.cpp generates text almost 9x faster than my from scratch LLM engine",
+    title: "Why llama.cpp generates text almost 9x faster than my from-scratch LLM engine",
     summary:
       "I built my own program for running an AI language model on a laptop, raced it against llama.cpp, the most popular open source one, and dug into why mine is slower.",
     date: "October 2026",
