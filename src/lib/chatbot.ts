@@ -34,7 +34,7 @@ const PROFILE = `FATIN'S PROFILE:
 - Education: B.S. Computer Science, University of Maryland, Baltimore County (UMBC). He is a senior in his final year, graduating December 2026
 - Availability: open to new grad software engineering roles starting January 2027
 - Focus: AI agents, LLM inference engines, and full stack apps
-- Currently: writing an LLM inference engine in C++ and measuring exactly why it is slower than llama.cpp. It runs Llama 3.2 at 12.6 tokens per second on an Apple M4. The writeup is on the Writing page (/writing/llm-engine-benchmark).
+- Currently: building an LLM inference engine in C++ (TokenForge, repo LLM-Engine). It runs Llama 3.2 1B directly on quantized weights at 74.6 tokens per second on an Apple M4 CPU with 4 threads, level with llama.cpp's CPU backend (71.9); prompt processing is still about 2x slower and it is CPU only. Two writeups on the Writing page: why it was almost 9x slower in October (/writing/llm-engine-benchmark) and how it caught up (/writing/llm-engine-closing-the-gap).
 
 EXPERIENCE:
 - Undergraduate Research Assistant, UMBC Computer Science (2026): Built a Python tool that checked 60+ quantum simulation runs against reference solutions, cutting manual review from 4 hours to 5 minutes.
