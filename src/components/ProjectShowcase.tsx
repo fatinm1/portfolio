@@ -61,11 +61,11 @@ const PROJECT_DEMOS: Record<string, { src: string; poster?: string; development?
     poster: "/demos/clausepilot-poster.jpg",
   },
   "https://github.com/fatinm1/llm-engine": {
-    src: "https://github.com/user-attachments/assets/ec7305f8-c943-4d77-a3be-2e6035fe17e0",
+    src: "/demos/tokenforge-demo.mp4",
     poster: "/demos/tokenforge-poster.jpg",
   },
   "https://github.com/fatinm1/lecturekit": {
-    src: "https://github.com/user-attachments/assets/46d76fdf-15e6-48e3-a01e-830889ccd648",
+    src: "/demos/lecturekit-demo.mp4",
     poster: "/demos/lecturekit-poster.jpg",
   },
   "https://github.com/fatinm1/therapy-scheduling": {
