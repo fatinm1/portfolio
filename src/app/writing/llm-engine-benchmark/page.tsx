@@ -4,7 +4,7 @@ import SilkBackground from "@/components/SilkBackground";
 
 const POST_TITLE = "Why llama.cpp is almost 9x faster than my LLM engine";
 const POST_DESCRIPTION =
-  "Benchmarking my from scratch C++ inference engine against llama.cpp on an Apple M4, and what I'd fix first.";
+  "Benchmarking my from-scratch C++ inference engine against llama.cpp on an Apple M4, and what I'd fix first.";
 
 export const metadata: Metadata = {
   title: POST_TITLE,
@@ -77,9 +77,26 @@ export default function LlmEngineBenchmarkPost() {
         </Link>
 
         <h1 className="mb-4 mt-6 text-[clamp(30px,4.5vw,42px)] font-semibold leading-[1.15] tracking-[-0.035em] text-foreground">
-          Why llama.cpp generates text almost 9x faster than my from scratch LLM engine
+          Why llama.cpp generates text almost 9x faster than my from-scratch LLM engine
         </h1>
         <p className="mb-10 font-mono text-xs text-faint">October 2026 · Fatin Mojumder</p>
+
+        <div className="mb-10 rounded-2xl border border-border bg-white/[.03] p-6">
+          <p className="mb-2 font-medium text-foreground">Update, November 2026</p>
+          <p className="leading-[1.7] text-foreground/80">
+            I made five of the six changes listed at the end of this post. The engine now runs on the
+            quantized weights directly and generates 74.6 tokens per second on 4 threads, level with
+            llama.cpp&apos;s CPU backend (71.9), using 1,079 MB instead of 5,756 MB. The numbers below are
+            from October and are kept as they were.{" "}
+            <Link
+              href="/writing/llm-engine-closing-the-gap"
+              className="text-accent underline decoration-accent/40 underline-offset-4 hover:decoration-accent"
+            >
+              Read how the gap closed
+            </Link>
+            .
+          </p>
+        </div>
 
         <div className="mb-10 rounded-2xl border border-[#2f3a10] bg-accent/[.04] p-6">
           <p className="mb-3 font-medium text-accent">The short version</p>
@@ -94,8 +111,8 @@ export default function LlmEngineBenchmarkPost() {
             </li>
             <li>
               The main reason: my engine unpacks the model into a format six times larger, so it moves
-              far more data through memory for every word. In my tests, the fixes roughly doubled to
-              quadrupled its speed.
+              far more data through memory for every word. In a benchmark of just the matrix math, the
+              fixes made it 2 to 4 times faster.
             </li>
           </ul>
         </div>
@@ -241,8 +258,10 @@ export default function LlmEngineBenchmarkPost() {
         </P>
         <P>
           To check how much of the time that accounts for, I also ran the engine on a Linux machine
-          (2 vCPU Xeon) with random weights in Llama 3.2 1B&apos;s exact shapes. The full engine took{" "}
-          <strong className="text-foreground">0.413 seconds per token</strong> there, and the matrix vector
+          (2 vCPU Xeon) with random weights in Llama 3.2 1B&apos;s exact shapes. The full 16 layer model
+          ran out of memory on that 8 GB machine, so I timed 2 and 8 layer versions and fitted the cost
+          per layer, which puts the full engine at{" "}
+          <strong className="text-foreground">0.413 seconds per token</strong>. The matrix vector
           products alone, done the same way, took{" "}
           <strong className="text-foreground">0.41 seconds per token</strong>. So nearly all of generation
           time is those products. Attention, normalization, RoPE and sampling barely register at this
@@ -306,8 +325,8 @@ export default function LlmEngineBenchmarkPost() {
         />
         <P>
           Keeping weights quantized and quantizing the activations to 8 bits before each product,
-          which is what llama.cpp does, gave about a 2.3x speedup on one thread, with results within
-          0.8% of the 32 bit version. Adding threads on top nearly doubled it again.
+          which is what llama.cpp does, gave about a 2.3x speedup on one thread. On the output layer, the
+          8 bit results were within 0.8% of the 32 bit version. Adding threads on top nearly doubled it again.
         </P>
 
         <H2>What I&apos;d change, in order</H2>
