@@ -1,13 +1,13 @@
 # Fatin Mojumder - Portfolio Website
 
-A modern, futuristic portfolio website built with Next.js, featuring an AI chatbot, dynamic project management, and secure admin panel
+The source for [fatin.dev](https://fatin.dev), a portfolio website built with Next.js, with an AI chatbot, technical writing, project management and a secure admin panel
 
 ## ✨ Features
 
 ### 🎨 Modern Design
-- **Futuristic glassmorphism** design with animated particles
+- **Animated "Silk" background** with a single-column layout
 - **Responsive layout** that works on all devices
-- **Dark theme** with cyan accents
+- **Dark theme** with lime and indigo accents
 - **Smooth animations** using Framer Motion
 
 ### 🤖 AI Chatbot
@@ -31,11 +31,10 @@ A modern, futuristic portfolio website built with Next.js, featuring an AI chatb
 - **Secure API endpoints** with proper error handling
 
 ### 📱 Pages
-- **Home**: Hero section with animated background
-- **Skills**: Interactive skill display with experience levels
+- **Home**: Hero, experience, education, projects, latest writing and contact form
+- **Writing**: Technical posts, including the LLM engine benchmarks
 - **Projects**: Dynamic project showcase with photo previews
 - **Chatbot**: AI-powered assistant for questions about Fatin
-- **Contact**: Contact form and social media links
 - **Admin**: Secure project management interface
 
 ## 🚀 Quick Start
@@ -50,8 +49,8 @@ A modern, futuristic portfolio website built with Next.js, featuring an AI chatb
 
 1. **Clone the repository**
    ```bash
-   git clone <repository-url>
-   cd new-portfolio
+   git clone https://github.com/fatinm1/portfolio.git
+   cd portfolio
    ```
 
 2. **Install dependencies**
@@ -146,15 +145,14 @@ src/
 │   │   └── upload/        # File upload API
 │   ├── admin/             # Admin panel (protected)
 │   ├── chatbot/           # Chatbot interface
-│   ├── contact/           # Contact page
 │   ├── login/             # Login page
 │   ├── projects/          # Projects showcase
-│   ├── skills/            # Skills page
+│   ├── writing/           # Technical posts
 │   └── page.tsx           # Homepage
 ├── lib/                   # Utility libraries
 │   ├── database.ts        # MySQL database operations
 │   ├── chatbot.ts         # AI chatbot service (Groq by default)
-│   └── upload.ts          # File upload utilities
+│   └── uploads.ts         # File upload utilities
 └── components/            # Reusable components
 ```
 
@@ -195,8 +193,8 @@ src/
 
 ### Customization
 - **Profile info**: Edit `src/lib/chatbot.ts` for chatbot context
-- **Skills**: Update `src/app/skills/page.tsx` with your skills
-- **Contact info**: Modify `src/app/contact/page.tsx`
+- **Homepage sections**: Edit the components in `src/components/home/`
+- **Contact info**: Modify `src/components/home/ContactSection.tsx`
 - **Styling**: Customize Tailwind classes in components
 
 ## 🔒 Security Notes
