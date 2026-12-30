@@ -65,8 +65,8 @@ export default function Hero() {
       </h1>
 
       <p className="silk-up silk-u4 m-0 text-[17px] leading-[1.7] text-muted">
-        I graduated from UMBC with a B.S. in Computer Science in December 2026. Lately I&apos;ve been writing an LLM inference engine in C++ and
-        measuring exactly why it&apos;s slower than llama.cpp.
+        I graduated from UMBC with a B.S. in Computer Science in December 2026. Lately I&apos;ve been writing an LLM inference engine in C++ that
+        matches llama.cpp&apos;s CPU generation speed on an Apple M4.
       </p>
 
       <div className="silk-up silk-u5 flex flex-wrap gap-2.5">
