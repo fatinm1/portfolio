@@ -65,7 +65,7 @@ export default function Hero() {
       </h1>
 
       <p className="silk-up silk-u4 m-0 text-[17px] leading-[1.7] text-muted">
-        CS at UMBC, graduating December 2026. Lately I&apos;ve been writing an LLM inference engine in C++ and
+        I graduated from UMBC with a B.S. in Computer Science in December 2026. Lately I&apos;ve been writing an LLM inference engine in C++ and
         measuring exactly why it&apos;s slower than llama.cpp.
       </p>
 

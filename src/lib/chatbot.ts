@@ -31,7 +31,7 @@ interface ChatMessage {
 // Keep in sync with the homepage (src/components/home/*).
 const PROFILE = `FATIN'S PROFILE:
 - Name: Fatin Mojumder, software engineer based in Elkridge, MD
-- Education: B.S. Computer Science, University of Maryland, Baltimore County (UMBC). He is a senior in his final year, graduating December 2026
+- Education: B.S. Computer Science, University of Maryland, Baltimore County (UMBC). He graduated in December 2026
 - Availability: open to new grad software engineering roles starting January 2027
 - Focus: AI agents, LLM inference engines, and full stack apps
 - Currently: building an LLM inference engine in C++ (TokenForge, repo LLM-Engine). It runs Llama 3.2 1B directly on quantized weights at 74.6 tokens per second on an Apple M4 CPU with 4 threads, level with llama.cpp's CPU backend (71.9); prompt processing is still about 2x slower and it is CPU only. Two writeups on the Writing page: why it was almost 9x slower in October (/writing/llm-engine-benchmark) and how it caught up (/writing/llm-engine-closing-the-gap).
@@ -143,7 +143,7 @@ Remember: You're representing Fatin professionally, so be enthusiastic about his
       const projects = await getProjects();
       
       if (lowerMessage.includes('who') && lowerMessage.includes('fatin')) {
-        return `Fatin Mojumder is a software engineer finishing a B.S. in Computer Science at UMBC (December 2026). He builds AI agents, LLM inference engines and full stack apps, and is open to new grad roles starting January 2027.`;
+        return `Fatin Mojumder is a software engineer who graduated from UMBC with a B.S. in Computer Science in December 2026. He builds AI agents, LLM inference engines and full stack apps, and is open to new grad roles starting January 2027.`;
       }
 
       if (['hire', 'hiring', 'role', 'job', 'available', 'availability', 'grad', 'intern'].some((w) => lowerMessage.includes(w))) {

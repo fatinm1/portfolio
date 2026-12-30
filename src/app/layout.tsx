@@ -21,7 +21,7 @@ const geistMono = Geist_Mono({
 
 const SITE_TITLE = "Fatin Mojumder, Software Engineer";
 const SITE_DESCRIPTION =
-  "Software engineer building AI agents, inference engines and full stack apps. CS at UMBC, graduating December 2026 and open to new grad roles from January 2027.";
+  "Software engineer building AI agents, inference engines and full stack apps. B.S. in Computer Science from UMBC, graduated December 2026, and open to new grad roles from January 2027.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://fatin.dev"),

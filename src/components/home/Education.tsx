@@ -5,7 +5,7 @@ const EDUCATION = {
   mono: "BS",
   role: "B.S. Computer Science",
   org: "University of Maryland, Baltimore County",
-  dates: "Expected Dec 2026",
+  dates: "Graduated Dec 2026",
 };
 
 export default function Education() {
